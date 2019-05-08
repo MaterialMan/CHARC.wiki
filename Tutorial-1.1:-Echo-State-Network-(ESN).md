@@ -15,7 +15,6 @@ General information about ESNs can be found on Jaeger's Scholarpedia page [here]
 
 The example task used in this tutorial is the Santa Fe time-series Competition Data (dataset A) which can be found in MATLABs Deep learning Toolbox [sample data sets](https://uk.mathworks.com/help/deeplearning/gs/deep-learning-toolbox-sample-data-sets.html).
 
-
 ***
 
 ## Step 1: Setup the environment 
@@ -32,9 +31,9 @@ The example task used in this tutorial is the Santa Fe time-series Competition D
 
 ## Step 2: Load the ESN reservoir
 
-When implementing a basic ESN we use the Reservoir of reservoirs (RoR) architecture. More details about RoR can be found in Tutorial 1.3. 
+When implementing an ESN, the Reservoir-of-reservoirs (RoR) architecture is used. More details about RoR can be found [here](https://github.com/MaterialMan/CHARC/wiki/Tutorial-2.1:-Reservoir-of-Reservoirs-(RoR)). 
 
-To set the type of reservoir we want to use, change `config.resType` to the string _'RoR'_. The most basic RoR (consisting of only one reservoir) implements a basic ESN. To do this, set `config.maxMajorUnits = 1` then decide the size of the network. For example, say 25 neurons, using `config.maxMinorUnits = 25`
+To set the type of reservoir, change `config.resType` to the string _'RoR'_. The most basic RoR (consisting of only one reservoir) implements a basic ESN. To do this, set `config.maxMajorUnits = 1` then set the size of the network (i.e. number of neurons). For example, say 25 neurons, using `config.maxMinorUnits = 25`
 
 ~~~~
 config.resType = 'RoR';                     % type of network to evolve
@@ -44,15 +43,15 @@ config = selectReservoirType(config);       % get correct functions for type of 
 config.nsga2 = 0;                           % set to 1 if using the NSGA-II algorithm
 ~~~~
 
-The function `selectReservoirType()` here collects the relevant function handles that will be needed to run the script. We don't need to worry about this at the moment as these are already defined for us (see Tutorial 4.1).
+The function `selectReservoirType()` collects the relevant function handles that will be needed to run the script. We don't need to worry about this at the moment as these are already defined for us (see [here](https://github.com/MaterialMan/CHARC/wiki/Tutorial-3.1:-Overview) for more details).
 
-The last parameter here `config.nsga2` is linked to a multi-objective evolutionary algorithm which will be discussed in Tutorial 2.
+The last parameter `config.nsga2` is not used. This parameter is discussed [here](https://github.com/MaterialMan/CHARC/wiki/Tutorial-5.2:-NSGA-II:-Non-dominated-Sorting-Genetic-Algorithm). It switches the single-objective algorithm (e.g. only the laser dataset) to a multi-objective evolutionary algorithm (e.g. laser dataset + another dataset).
 
 ***
 
 ## Step 3: Define the ESN network
 
-Next, we will set specific details for our network. In this example, we will implement an ESN with leaky neurons (LI-ESN) -- details on leaky ESNs can be found in the [practical guide to ESNs](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.720.616&rep=rep1&type=pdf) and [Jaeger's paper.](https://www.sciencedirect.com/science/article/pii/S089360800700041X) )
+Next, we set additional parameters for our network. In this example, we will implement an ESN with leaky neurons (LI-ESN) -- details on leaky ESNs can be found in the [practical guide to ESNs](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.720.616&rep=rep1&type=pdf) and [Jaeger's paper.](https://www.sciencedirect.com/science/article/pii/S089360800700041X) )
 
 ~~~~
 config.leakOn = 1;                           % add leak states
@@ -64,21 +63,21 @@ config.evolvedOutputStates = 0;              % sub-sample the reservoir states t
 config.evolveOutputWeights = 0;              % evolve readout rather than train
 ~~~~
 
-The first parameter `config.leakOn` sets up our LI-ESN. The next parameter `config.AddInputStates` concatenates the inputs to the reservoir states, i.e. they are supplied and have weights assigned to them at the readout layer. This often improves performance as the readout has access to the original input data.
+The first parameter `config.leakOn` turns the ESN into an LI-ESN. The next parameter `config.AddInputStates` concatenates the inputs to the reservoir states, i.e. have weights assigned to them at the readout layer. This can improve performance as the readout has access to the original input data.
 
-The default training algorithm used in this repository is ridge regression with _Tikhonov regularization_. The parameter `config.regParam` relates to the default regularisation coefficient (Beta) used in the training process. A sufficiently low value will reduce the magnitude of the output weights, thus reducing over-fitting to the data.
+The default training algorithm in this repository is ridge regression with _Tikhonov regularization_. The parameter `config.regParam` relates to the default regularisation coefficient (Beta) used in the training process. A sufficiently low value will reduce the magnitude of the output weights, thus reducing over-fitting to the data.
 
-> Note: During the validation step, Beta is automatically picked. This often makes `config.regParam` redundant.
+> Note: During the validation step, Beta may be picked automatically. This makes `config.regParam` typically redundant.
 
-The rest of the parameters are all set to zero as they will not be used in this tutorial. If you are interested, check out the little descriptions given for each in the comments next to the code.
+The rest of the parameters are all set to zero as they will not be used in this tutorial. If interested, check out the descriptions given for each parameter.
 
 ***
 
 ## Step 4: Setup the Microbial Genetic Algorithm (M-GA)
 
-The genetic algorithm used here is the Microbial GA. Details on the M-GA can be found in Harvey's [paper](http://users.sussex.ac.uk/~inmanh/MicrobialGA_ECAL2009.pdf). The M-GA is a powerful and simple _steady-state_ genetic algorithm that provides elitism for free and speciation through the _deme_ parameter. It also works really well for distributed, asynchronous applications.
+The genetic algorithm used in this script is the Microbial GA. Details on the M-GA can be found in Harvey's [paper](http://users.sussex.ac.uk/~inmanh/MicrobialGA_ECAL2009.pdf). The M-GA is a powerful and simple _steady-state_ genetic algorithm that provides elitism for free and speciation through the _deme_ parameter. It also works really well for distributed, asynchronous applications.
 
-Next, we define parameters that govern the evolutionary algorithm. Here, the following parameters define the basic population size, the number of generations, recombination rate, mutation rate and deme size:
+In the this section of code, the following parameters define the basic population size, number of generations, recombination rate, mutation rate and deme size:
 
 ~~~~
 config.numTests = 1;                        % num of runs
@@ -90,15 +89,15 @@ config.deme = round(config.popSize*config.deme_percent);
 config.recRate = 0.5;                       % recombination rate
 ~~~~
 
-These can be modified and experimented with, however, in general, I have found this set to be a good basis to start from. As with all GA's, you will want to find a good compromise between recombination (similar to crossover) and mutation. A big population will also work better with the deme parameter, providing bigger subpopulations.
+These can be modified and experimented with. In general, I have found this base set good to start with. As with all GA's, a good compromise between recombination (similar to crossover) and mutation can be found. Big populations tend to work well with steady-state algorithms. Adjusting the deme parameter will set the size of sub-populations.
 
 ***
 
 ## Step 5: Retrieve the dataset
  
-To retrieve the working dataset, we call the function `selectDataset()`. Inside this function, there are multiple predefined tasks related to reservoir computing and machine learning. The list is not exhaustive. At the moment there is also minimal preprocessing applied, such as feature normalisation (giving data zero-mean and unit variance) and dividing the dataset into three sets; training, validation and test sets.
+To retrieve the working dataset, the function `selectDataset()` is called. Inside the function, multiple tasks are given related to reservoir computing and machine learning. The list small and primarily has typical benchmark problems. At the moment minimal preprocessing is applied, such as feature normalisation (giving data zero-mean and unit variance) and partitioning the dataset into three sets; training, validation and test sets.
 
-To apply the task, set `config.dataSet = 'Laser' and this will retrieve the relevant data. This will include the training and test data as well as values for washout period (required in systems with memory that start from a zero state) and the measure to calculate error/fitness.
+To apply the laser task, set `config.dataSet = 'Laser' and this will retrieve the relevant data. This will include the training and test data, as well as values for the washout period (required when starting from a zero initial state) and the measure to calculate error/fitness.
 
 ~~~~
 config.dataSet = 'Laser';                 % Task to evolve to
@@ -109,15 +108,15 @@ config.dataSet = 'Laser';                 % Task to evolve to
 [config,figure3,figure4] = getDataSetInfo(config);
 ~~~~
 
-The last function `getDataSetInfo()`, retrieves additional parameters that are defined elsewhere. This is currently a little cumbersome, and maybe a little confusing. The parameters here are slightly more specific to individual reservoir types and tasks. They allow more freedom to test and play around with each reservoir. If in doubt, check and modify these as you wish. Most have descriptions and don't need modifying. 
+The last function `getDataSetInfo()`, retrieves additional parameters that are defined elsewhere. This temporary function may look cumbersome and possibly a little confusing. The extra parameters defined here relate specifically to individual reservoir types and tasks. They allow more freedom to test and play around with each reservoir. If in doubt, check and modify these as you wish. Most have descriptions and don't need modifying. 
 
 ***
 
 ## Step 6: Set other general parameters
 
-In this code and other scripts, you will notice a set of general "house-keeping" parameters. These include: visualising the current fitness in the command window, using the MATLABs parallel toolbox (exploiting multiple cores in your PC), reservoir metrics to apply at the end of a run and whether to evaluate them and using an asynchronous population. 
+In this code and other scripts, you will notice a set of general "house-keeping" parameters. These include: visualising the current fitness in the command window, using the MATLABs parallel toolbox (exploiting multiple cores in your PC), reservoir metrics to evaluate at the end of a run, and using an asynchronous population. 
 
-The asynchronous population may be useful to some as this will allow you to further parallelise the search process, however, in my experience, I have found this results in more local searches and more evaluations, but this is usually negated by it being parallel and thus taking less time.
+The asynchronous population can be useful as it will allow further parallelisation of the search process. However, in my own experience, this tends to result in more local searches and more evaluations, but is typically negated by it being highly parallel and thus taking less time.
 
 ~~~~
 config.genPrint = 10;                       % gens to display archive and database
@@ -137,7 +136,7 @@ config.record_metrics = 0;
 
 Now we are set up, let's run the code!
 
-First, the script will evaluate the initial population. This will loop through each individual, applying the training, validation and test data, which will assign the errors for each back in the genotype of the individual. After this, the "fittest", i.e. the one with the smallest [validation] error, will be printed in the command window. The fitness of the whole population is then stored for later use. In this example, the validation error is used as fitness, however, you are free to change this (check out the `storeError` variable). 
+First, the script will evaluate the initial population. This will loop through each individual, applying the training, validation and test data. Once evaluated, the errors are assigned back in the genotype of the individual. After this, the "fittest", i.e. the one with the smallest [validation] error, will be printed in the command window. The fitness of the whole population is then stored for later use. In this example, the validation error is used as fitness, however, this can be changed. 
 
 <br>
 <p align="center"> 
@@ -145,7 +144,7 @@ First, the script will evaluate the initial population. This will loop through e
 </p>
 <br>
 
-Next, it will run through each generation, performing selection, recombination and mutation until it reaches the maximum generation. In between generations, some figures/plots may appear when using different reservoir types -- you can also add your own preferred plots in here too.
+Next, it will run through each generation, performing selection, recombination and mutation until it reaches the maximum generation. In between generations, some figures/plots may appear when using different reservoir types -- you can also add your own preferred plots here.
 
 Here are some screenshots at ~100 gens and 1000 gens:
 <br>
@@ -162,7 +161,7 @@ Here are some screenshots at ~100 gens and 1000 gens:
 
 And when we reach 1000 generations, that's it!
 
-In this example, we don't evaluate any reservoir metrics. These can be useful for further analysis and will make sense if you play with the CHARC framework (see Tutorial 3), but for now, you can ignore them.
+In this example, we don't evaluate any reservoir metrics. These can be useful for further analysis and will make sense if you play with the CHARC framework, but for now, you can ignore them.
 
 In general, this is the process you would use to evolve an ESN to any task. Just change the `config.dataSet' to another string, say 'NARMA10', and it will try to evolve an ESN for that task.
 
@@ -170,7 +169,7 @@ In general, this is the process you would use to evolve an ESN to any task. Just
 
 ## Brief analysis
 
-There are many parameters to play with here to improve the evolutionary search. You may also want to do further analysis on what has been evolved. For this, the MATLAB structure `genotype` will be useful. This holds all the weights and scaling parameters that have been evolved including: `genotype.esnMinor.inputWeights`, `genotype.esnMinor.spectralRadius`, `genotype.outputWeights`, etc.
+There are many parameters to play with to improve the evolutionary search. You may also want to do further analysis on what has been evolved. For this, the MATLAB structure `genotype` will be useful. This holds all the weights and scaling parameters that have been evolved including: `genotype.esnMinor.inputWeights`, `genotype.esnMinor.spectralRadius`, `genotype.outputWeights`, etc.
 
 Because we are using the RoR architecture, the genotype structure may look a little confusing. The most important things here are:
 *  `genotype.esnMinor`: this is a structure itself and represents a sub-reservoir in the RoR architecture. A basic ESN is essentially a single sub-reservoir. It holds all the details about that individual sub-reservoir.
@@ -200,7 +199,7 @@ ylabel('Spectral Radius')
 </p>
 <br>
 
-What see in this plot, which is true in many of the tasks, is that relating single parameters directly to performance can be non-trivial. For example, we see a cluster of low errors around an SR of 0.5, but we also see a similar cluster around an SR of 1.75.
+What we see in this plot, which is true in many of the tasks, is that relating single parameters directly to performance can be non-trivial. For example, we see a cluster of low errors around an SR of 0.5, but we also see a similar cluster around an SR of 1.75.
 
 Let's add the input scaling (IS) parameter into the mix:
 
@@ -218,7 +217,7 @@ scatter(x,y,40,c,'filled')
 </p>
 <br>
 
-Here, the test error is now represented by colour. Again, it is difficult to say what the best values are, although we can see an input scaling close to zero is not very good. The problem here is that the lowest merge with other low errors. Let's try plotting error along the x-axis again but put input scaling as the colour:
+Here, the test error is now represented by colour. Again, it is difficult to say what the best values are, although we can see input scaling close to zero is not very good. The problem is that the lowest merge with other low errors. Let's try plotting error along the x-axis again but put input scaling as the colour:
 
 ~~~~
 x = [genotype.testError];
@@ -235,7 +234,7 @@ scatter(x,y,40,c,'filled')
 
 Now we see that lowest errors appear to be around an SR of 1.8 and an IS of -0.6. In this example, it is a little hard to see the trend because the size of the ESN is quite small. Typically, when the network size increases it gets a little easier.
 
-As I mentioned, it can be quite difficult to find exact trends. Here is another example of what you could do. First, get the mean internal weight and multiply this by the spectral radius -- this will then provide the mean weight of the network. 
+As mentioned, it can be quite difficult to find exact trends. Here is another example of what you could do. First, get the mean internal weight and multiply this by the spectral radius -- this will then provide the mean weight of the network. 
 
 ~~~~
 cw = [genotype.connectWeights];
@@ -256,7 +255,7 @@ colormap(colorcube)
 colorbar
 ~~~~
 
-When we plot this in relation to test error and input scaling, we see a cluster for the lowest errors with IS around -0.6 and a mean weight of around 0.03 to 0.035.
+When we plot this in relation to test error and input scaling, we see a cluster for the lowest errors with input scaling around -0.6 and a mean weight of around 0.03 to 0.035.
 
 <br>
 <p align="center"> 
@@ -268,7 +267,7 @@ When we plot this in relation to test error and input scaling, we see a cluster 
 
 ## Next tutorial....
 
-Next, we will look at how to evolve the Reservoir of reservoirs (RoR) architecture and the other hierarchical reservoirs to a task.
+Next, we will look at how to evolve Extreme Learning Machines.
 
 ***
 
