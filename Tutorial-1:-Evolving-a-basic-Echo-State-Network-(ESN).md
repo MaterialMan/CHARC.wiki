@@ -6,7 +6,6 @@
 <br><br>
 <p align="center"> 
 <img src="ESN.png">
-<figcaption>{{Echo State Network (ESN)}}</figcaption>
 </p>
 <br><br>
 
@@ -17,12 +16,11 @@ General information about ESNs can be found on Jaeger's Scholarpedia page [here]
 The example task used in this tutorial is the Santa Fe time-series Competition Data (dataset A) which can be found in MATLABs Deep learning Toolbox [sample data sets](https://uk.mathworks.com/help/deeplearning/gs/deep-learning-toolbox-sample-data-sets.html).
 
 
-
 ***
 
 ## Step 1: Setup the environment 
 * Add the repository to the Matlab path.
-* Open the script CHARC-Framework/Evolve to Task/**EvolveSubstrateToTask.m** 
+* Open the script CHARC-Framework/Evolve to Task/Single objective/**EvolveSubstrateToTask.m** 
 
 <br>
 <p align="center"> 
