@@ -34,6 +34,6 @@ Tutorial 4: Run CHARC (CHAracterisation of Reservoir Computers)
 * 4.4: Database Search **_(coming soon)_**
 
 Tutorial 5: Optimisation algorithms
-* 5.1: Microbial Genetic Algorithm **_(coming soon)_**
+* 5.1: [Microbial Genetic Algorithm](https://github.com/MaterialMan/CHARC/wiki/Tutorial-5:-Microbial-Genetic-Algorithm) **_(coming soon)_**
 * 5.2: NSGA-II: Non-dominated Sorting Genetic Algorithm **_(coming soon)_**
 * 5.3: MAP-elites  **_(coming soon)_**
