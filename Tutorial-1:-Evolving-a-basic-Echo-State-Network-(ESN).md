@@ -76,31 +76,7 @@ The rest of the parameters are all set to zero as they will not be used in this 
 
 ## Step 4: Setup the Microbial Genetic Algorithm (M-GA)
 
-The genetic algorithm used in this script is the Microbial GA. Details on the M-GA can be found in Harvey's [paper](http://users.sussex.ac.uk/~inmanh/MicrobialGA_ECAL2009.pdf). The M-GA is a powerful and simple _steady-state_ genetic algorithm that provides Elitism for free and speciation through the _deme_ parameter. It also works really well for distributed, asynchronous applications.
-
-Here is Harvey's basic overview of the algorithm including the selection, recombination and mutation phase: 
-<br>
-<p align="center"> 
-<img src="M_GA.png" alt="Microbial GA" width="500">
-</p>
-<br><br>
-
-It works using horizontal gene transfer where the weakest individuals are not removed from the population after each generation, instead, they are "infected" taking a percentage of the fitter individuals genes.
-
-The selection phase is simple and usually consists of a tournament of size two. The psuedo code for the tournament selection process is: 
-<br>
-<p align="center"> 
-<img src="tournGA.PNG" width="500">
-</p>
-<br>
-
-In the selection process, the population is distributed geographically on a ring providing a notion of distance between indivduals. This distance allows us to evolve and define subpopulations, or species, that may possess similar features/genes. The deme size parameter effectively defines the size of subpopulations, thus limiting selection and recombination within a subpopulation/s.
-<br>
-<p align="center"> 
-<img src="deme.PNG" width="500">
-</p>
-<br>
-
+The genetic algorithm used here is the Microbial GA. Details on the M-GA can be found in Harvey's [paper](http://users.sussex.ac.uk/~inmanh/MicrobialGA_ECAL2009.pdf). The M-GA is a powerful and simple _steady-state_ genetic algorithm that provides elitism for free and speciation through the _deme_ parameter. It also works really well for distributed, asynchronous applications.
 
 Next, we define parameters that govern the evolutionary algorithm. Here, the following parameters define the basic population size, the number of generations, recombination rate, mutation rate and deme size:
 
