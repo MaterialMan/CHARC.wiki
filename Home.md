@@ -7,7 +7,7 @@ This home page is a directory of all tutorials, with links provided directly to 
 ### The full list of tutorials are:
 
 Tutorial 1: Evolve single reservoir system
-* [1.1](https://github.com/MaterialMan/CHARC/wiki/Tutorial-1.1:-Evolving-a-basic-Echo-State-Network-(ESN)): basic Echo State Network (ESN)
+* 1.1: [Echo State Network (ESN)](https://github.com/MaterialMan/CHARC/wiki/Tutorial-1.1:-Echo-State-Network-(ESN))
 * 1.2: Extreme Learning Machine **_(coming soon)_**
 * 1.3: Graph networks **_(coming soon)_**
 * 1.4: Delay-based Systems (Mackey-Glass Oscillator) **_(coming soon)_**
