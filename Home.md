@@ -1,8 +1,8 @@
 Welcome to the CHARC-Framework wiki!
 
-In this wiki, we will provide short tutorials on how to use the code repository to evolve (single and multi-) reservoirs, run the CHARC framework, and much more.
+In this wiki, we provide short tutorials on how to use the code repository to evolve (single and multi-) reservoirs, run the CHARC framework, and much more.
 
-This page is a directory of all tutorials with links provided.
+This home page is a directory of all tutorials, with links provided directly to the tutorial pages. Tutorials that are not quite ready to publish are labelled as **_(coming soon)_**.
 
 ### The full list of tutorials are:
 
