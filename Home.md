@@ -1,1 +1,1 @@
-Welcome to the CHARC wiki!
+Welcome to the CHARC-Framework wiki!
