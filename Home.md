@@ -21,12 +21,8 @@ Tutorial 2: Evolve multi-reservoir system
 * 2.3: Deep ESNs **_(coming soon)_**
 * 2.4: Deep Extreme Learning Machine **_(coming soon)_**
 
-Tutorial 3: Adding a reservoir
-* 3.1: [Overview](https://github.com/MaterialMan/CHARC/wiki/Tutorial-3.1:-Overview) **_(coming soon)_**
-* 3.2: Create Fcn **_(coming soon)_**
-* 3.3: Assess Fcn **_(coming soon)_**
-* 3.4: Mutate Fcn **_(coming soon)_**
-* 3.5: Recombine Fcn **_(coming soon)_**
+Tutorial 3: Adding a new substrate
+* 3.1: [How to add a new substrate](https://github.com/MaterialMan/CHARC/wiki/Tutorial-3.1:-How to add a new substrate) 
 
 Tutorial 4: Run CHARC (CHAracterisation of Reservoir Computers)
 * 4.1: Basic CHARC setup **_(coming soon)_**
