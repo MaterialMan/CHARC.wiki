@@ -22,7 +22,7 @@ Tutorial 2: Evolve multi-reservoir system
 * 2.4: Deep Extreme Learning Machine **_(coming soon)_**
 
 Tutorial 3: Adding a new substrate
-* 3.1: [How to add a new substrate](https://github.com/MaterialMan/CHARC/wiki/Tutorial-3.1:-How to add a new substrate) 
+* 3.1: [How to add a new substrate](https://github.com/MaterialMan/CHARC/wiki/Tutorial-3.1:-How-to-add-a-new-substrate) 
 
 Tutorial 4: Run CHARC (CHAracterisation of Reservoir Computers)
 * 4.1: Basic CHARC setup **_(coming soon)_**
