@@ -49,7 +49,7 @@ The code looks like this:
      
 The next part of code assigns what activation function will be used by each sub-reservoir, and if set, each node within the sub-reservoir. This process can be turned on or off using 'config.multi_activ'. Turning this process off, and only providing one activation function, will set a global activation function for all sub-reservoirs. 
 
-The activation function for each sub-reservoir can be set in 'getAdditionalParameters()' using 'config.activ_list'. The activation function to use is given as a pointer to a matlab function and stored in a cell array, e.g., 'config.activ_list = {@tanh}'. In this example, the activation function will be a tanh() across all sub-reservoirs. As another example, if you had two sub-reservoirs and set the activation list to 'config.activ_list = {@sin,@cos}', one sub-reservoir would start with sinewave activation and the second, cosine activation. In this configuration, evolution will be free to set any sub-reservoir to any activation in the list if it produces a better fitness.  
+The activation function for each sub-reservoir can be set in 'getAdditionalParameters()' using 'config.activ_list'. The activation function to use is given as a pointer to a MatLab function and stored in a cell array, e.g., 'config.activ_list = {@tanh}'. In this example, the activation function will be a tanh() across all sub-reservoirs. As another example, if you had two sub-reservoirs and set the activation list to 'config.activ_list = {@sin,@cos}', one sub-reservoir would start with sine wave activation and the second, cosine activation. In this configuration, evolution will be free to set any sub-reservoir to any activation in the list if it produces a better fitness.  
 
 If you want to evolve individual node activations, set 'config.multi_activ = 1'. As shown in the code below, a random activation function from the list will be assigned to individual nodes.
 
@@ -119,7 +119,9 @@ if config.multi_activ
 end
 ~~~~
 
+The next part is the main for loop calculating each state for every sub-reservoir. The general update equation first calculates the inter-reservoir weights multiplied by the previous states of all sub-reservoirs; 'x{i}(n,:)'. Then, depending on what activation functions are used, we calculate the current state based on the input, input weights/scaling, node input bias and the previous sub-reservoir states.  
 
+If only one sub-reservoir is given at creation, we can see this update equation turns into the typical Echo State Network update equation.
 
 ~~~~
 %equation: x(n) = f(Win*u(n) + S)
@@ -142,3 +144,100 @@ for n = 2:size(input_sequence,1)
     end
 end
 ~~~~
+
+## The RoR recombFcn() and mutateFcn()
+
+In the recombination function, much is the same as the template function. The only additions are how the internal weights and the activation functions are recombined:
+
+~~~~
+% cycle through sub-reservoirs
+for i = 1:config.num_reservoirs
+    
+    % input weights
+    W= winner.input_weights{i}(:);
+    L = loser.input_weights{i}(:);
+    pos = randperm(length(L),ceil(config.rec_rate*length(L)));         
+    L(pos) = W(pos);
+    loser.input_weights{i} = reshape(L,size(loser.input_weights{i}));
+       
+    % inner weights
+    for j = 1:config.num_reservoirs
+        W= winner.W{i,j}(:);
+        L = loser.W{i,j}(:);
+        pos = randperm(length(L),ceil(config.rec_rate*length(L)));         
+        L(pos) = W(pos);
+        loser.W{i,j} = reshape(L,size(loser.W{i,j}));
+    end   
+    
+    % mutate activ fcns
+    if config.multi_activ
+        W= winner.activ_Fcn(i,:);
+        L = loser.activ_Fcn(i,:);
+        pos = randperm(length(L),ceil(config.rec_rate*length(L)));         
+        L(pos) = W(pos);
+        loser.activ_Fcn(i,:) = reshape(L,size(loser.activ_Fcn(i,:)));
+    else
+        W= winner.activ_Fcn;
+        L = loser.activ_Fcn;
+        pos = randperm(length(L),ceil(config.rec_rate*length(L)));         
+        L(pos) = W(pos);
+        loser.activ_Fcn = reshape(L,size(loser.activ_Fcn));
+    end
+end
+
+~~~~
+
+In the mutation function, only a little more is happening; mutation of activations depends on whether individual nodes are to be evolved, and a simple global mutation strategy used on both inter-reservoir and internal sub-reservoir weights.
+
+~~~~
+% cycle through all sub-reservoirs
+for i = 1:config.num_reservoirs
+
+    % input weights
+    input_weights = offspring.input_weights{i};
+    pos =  randperm(length(input_weights),ceil(config.mut_rate*length(input_weights)));
+    for n = 1:length(pos)
+        if rand < 0.5 % 50% chance to zero weight
+            input_weights(pos(n)) = 0;
+        else
+            input_weights(pos(n)) = 2*rand-1;
+        end
+    end
+    offspring.input_weights{i} = reshape(input_weights,size(offspring.input_weights{i}));
+        
+    % hidden weights
+    for j = 1:config.num_reservoirs
+        W = offspring.W{i,j}(:);
+        % select weights to change
+        pos =  randperm(length(W),ceil(config.mut_rate*length(W)));
+        for n = 1:length(pos)
+            if rand < 0.5 % 50% chance to zero weight
+                W(pos(n)) = 0;
+            else
+                W(pos(n)) = rand-0.5;;
+            end   
+        end
+        offspring.W{i,j} = reshape(W,size(offspring.W{i,j}));
+    end
+    
+    % mutate activ fcns
+    if config.multi_activ
+        activFcn = offspring.activ_Fcn(i,:);
+        pos =  randperm(length(activFcn),sum(rand(length(activFcn),1) < config.mut_rate));
+        activFcn(pos) = {config.activ_list{randi([1 length(config.activ_list)],length(pos),1)}};
+        offspring.activ_Fcn(i,:) = reshape(activFcn,size(offspring.activ_Fcn(i,:)));
+    else
+        activFcn = offspring.activ_Fcn;
+        pos =  randperm(length(activFcn),sum(rand(length(activFcn),1) < config.mut_rate));
+        activFcn(pos) = {config.activ_list{randi([1 length(config.activ_list)],length(pos),1)}};
+        offspring.activ_Fcn = reshape(activFcn,size(offspring.activ_Fcn));
+    end
+end
+~~~~
+
+At this point, you should have a good basic understanding of the RoR architecture and how the system states are calculated. There are many little parameters and bits of code to play with, for example, maybe you want to initialise the inter-reservoir connectivity to be different from the internal sub-reservoir, or change the weight range from [-0.5,0.5] to [-1,1].  
+
+Remember, to use the RoR architecture set 'config.res_type = 'RoR''. To define the number of sub-reservoirs and their size use the array 'config.num_nodes', e.g. 'config.num_nodes = [10,8,12];'. Lastly, check 'getAdditionalParameters()' for any additional parameters you want to change from the defaults.
+
+***
+             
