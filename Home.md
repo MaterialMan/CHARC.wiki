@@ -16,7 +16,7 @@ Tutorial 1: Evolve single reservoir system
 * 1.7: Belousov–Zhabotinsky (BZ) reaction **_(coming soon)_**
 
 Tutorial 2: Evolve multi-reservoir system
-* 2.1: Reservoir-of-reservoirs (RoR) **_(coming soon)_**
+* [2.1: Reservoir-of-reservoirs (RoR)](https://github.com/MaterialMan/CHARC/wiki/Tutorial-2.1:-Reservoir-of-Reservoirs-(RoR))
 * 2.2: Ensembles **_(coming soon)_**
 * 2.3: Deep ESNs **_(coming soon)_**
 * 2.4: Deep Extreme Learning Machine **_(coming soon)_**
