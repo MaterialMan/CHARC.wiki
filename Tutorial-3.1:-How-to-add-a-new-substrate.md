@@ -2,7 +2,7 @@
 
 In this tutorial, we look at how to add a new reservoir system.
 
-Adding a new reservoir requires only four functions to be defined. To help create these functions, four templates are provided [here]() and explained in this tutorial. Depending on the reservoir system, some of the functions might deviate from the templates, but the basic conventions should be kept to ensure things run smoothly.
+Adding a new reservoir requires only four functions to be defined. To help create these functions, four templates are provided [here](https://github.com/MaterialMan/CHARC/tree/master/Support%20files/reservoir-type/_Template%20Reservoir) and explained in this tutorial. Depending on the reservoir system, some of the functions might deviate from the templates, but the basic conventions should be kept to ensure things run smoothly.
 
 ***
 
